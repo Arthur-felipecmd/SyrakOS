@@ -2,7 +2,7 @@
 # syrakfetch - System info utility for SyrakOS (Dark Indigo-Purple Kali+Arch Edition)
 
 I="\033[38;5;63m"    # Roxo-azulado / Indigo cyber
-V="\033[38;5;99m"    # Violeta escuro
+V="\033[38;5;99m"    # Violeta neon
 B="\033[38;5;33m"    # Azul Kali
 C="\033[38;5;45m"    # Ciano tatico
 W="\033[1;37m"
@@ -13,32 +13,32 @@ OS=$(grep -E '^PRETTY_NAME=' /etc/os-release 2>/dev/null | cut -d'"' -f2)
 [ -z "$OS" ] && OS="SyrakOS 1.0 (LFS 12.4)"
 HOST=$(hostname 2>/dev/null || echo "syrakos")
 KERNEL=$(uname -r)
-UPTIME=$(uptime -p 2>/dev/null | sed 's/^up //' || awk '{printf "%dm", $1/60}' /proc/uptime)
+UPTIME=$(LC_ALL=C uptime -p 2>/dev/null | sed 's/^up //' || awk '{printf "%dm", $1/60}' /proc/uptime)
 SHELL_NAME=$(basename "${SHELL:-/bin/bash}")
 CPU=$(grep -m1 'model name' /proc/cpuinfo 2>/dev/null | cut -d':' -f2 | sed 's/^ //; s/(R)//g; s/(TM)//g')
 CORES=$(nproc 2>/dev/null || echo "?")
-MEM=$(free -h 2>/dev/null | awk '/^Mem:/ {print $3 " / " $2}')
-DISK=$(df -h / 2>/dev/null | awk 'NR==2 {print $3 " / " $2 " (" $5 ")"}')
+MEM=$(LC_ALL=C free -h 2>/dev/null | awk '/^Mem:/ {print $3 " / " $2}')
+DISK=$(LC_ALL=C df -h / 2>/dev/null | awk 'NR==2 {print $3 " / " $2 " (" $5 ")"}')
 IP=$(ip -4 -o addr show scope global 2>/dev/null | awk '{print $4}' | head -n1)
 [ -z "$IP" ] && IP="offline"
 
 TOOLS=""
-for t in nmap tcpdump ncat curl ssh sqlmap nikto; do
+for t in nmap masscan tcpdump ncat socat hydra john sqlmap nikto dirsearch commix whois curl ssh; do
   command -v "$t" >/dev/null 2>&1 && TOOLS="$TOOLS $t"
 done
 [ -z "$TOOLS" ] && TOOLS=" base-lfs"
 
 echo ""
-printf "  ${I}        /\\             /\\        ${B}%s${G}@${I}%s${R}\n" "$(whoami)" "$HOST"
-printf "  ${I}       /  \\   _____   /  \\       ${G}────────────────────────────────${R}\n"
-printf "  ${I}      / /\\ \\ /     \\ / /\\ \\      ${I}OS      ${G}: ${W}%s${R}\n" "$OS"
-printf "  ${V}     / /  \\ V  ${C}o o${V}  V /  \\ \\     ${I}Kernel  ${G}: ${W}%s${R}\n" "$KERNEL"
-printf "  ${V}    /_/  __\\ \\  V  / /__  \\_\\    ${I}Uptime  ${G}: ${W}%s${R}\n" "$UPTIME"
-printf "  ${B}        /   \\_\\___/_/   \\        ${I}Shell   ${G}: ${W}%s${R}\n" "$SHELL_NAME"
-printf "  ${B}       /  /\\   | |   /\\  \\       ${I}CPU     ${G}: ${W}%s (%s)${R}\n" "${CPU:-x86_64}" "$CORES"
-printf "  ${B}      /__/  \\  | |  /  \\__\\      ${I}Memory  ${G}: ${W}%s${R}\n" "${MEM:-n/a}"
-printf "  ${C}             \\_|_|_/             ${I}Disk /  ${G}: ${W}%s${R}\n" "${DISK:-n/a}"
-printf "  ${G}        [ CICADA :: 3301 ]       ${I}IP      ${G}: ${C}%s${R}\n" "$IP"
-printf "                                   ${I}SecKit  ${G}:${B}%s${R}\n" "$TOOLS"
-printf "                                   ${I}Theme   ${G}: ${V}Dark Indigo-Purple (Kali+Arch)${R}\n"
+printf "  ${I}       \\     /                   ${B}%s${G}@${I}%s${R}\n" "$(whoami)" "$HOST"
+printf "  ${I}   ____\\\\   //____               ${G}────────────────────────────────────${R}\n"
+printf "  ${V}  /  __ \\\\_${C}o${V}_// __  \\              ${I}OS      ${G}: ${W}%s${R}\n" "$OS"
+printf "  ${V} /  /  \\ ( ${C}X${V} ) /  \\  \\             ${I}Kernel  ${G}: ${W}%s${R}\n" "$KERNEL"
+printf "  ${B} \\  \\__/ /\\_/\\ \\__/  /             ${I}Uptime  ${G}: ${W}%s${R}\n" "$UPTIME"
+printf "  ${B}  \\_____/  |  \\_____/              ${I}Shell   ${G}: ${W}%s${R}\n" "$SHELL_NAME"
+printf "  ${I}    /   \\ (|) /   \\                ${I}CPU     ${G}: ${W}%s (%s)${R}\n" "${CPU:-x86_64}" "$CORES"
+printf "  ${V}    \\___/  V  \\___/                ${I}Memory  ${G}: ${W}%s${R}\n" "${MEM:-n/a}"
+printf "  ${C}        [ SYRAKOS ]                ${I}Disk /  ${G}: ${W}%s${R}\n" "${DISK:-n/a}"
+printf "  ${G}      [ CICADA :: 3301 ]           ${I}IP      ${G}: ${C}%s${R}\n" "$IP"
+printf "                                     ${I}SecKit  ${G}:${B}%s${R}\n" "$TOOLS"
+printf "                                     ${I}Theme   ${G}: ${V}Dark Indigo-Purple (Kali+Arch)${R}\n"
 echo ""

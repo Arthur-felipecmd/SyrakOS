@@ -16,15 +16,52 @@ if [ ! -x /usr/sbin/grub-install ] || [ ! -d /usr/lib/grub/i386-pc ]; then
   apt-get install -y -qq grub-pc-bin grub2-common grub-common
 fi
 
-# Copiar branding e tema hacker aprovados para dentro do sistema SyrakOS
+# Copiar branding, apps graficos Kali-style e tema hacker para dentro do sistema SyrakOS
 THEME_SRC=/mnt/c/Users/arthur.almeida/Documents/MeuLinuxLFS/theme
+APPS_SRC=/mnt/c/Users/arthur.almeida/Documents/MeuLinuxLFS/apps
 SCRIPTS_SRC=/mnt/c/Users/arthur.almeida/Documents/MeuLinuxLFS/scripts
 mkdir -pv "$LFS/usr/share/backgrounds/syrakos" "$LFS/usr/share/pixmaps" "$LFS/etc/syrakos/theme"
 cp -fv "$BRAND_SRC/syrakos-wallpaper.png" "$LFS/usr/share/backgrounds/syrakos/syrakos-wallpaper.png"
 cp -fv "$BRAND_SRC/syrakos-logo.png"      "$LFS/usr/share/backgrounds/syrakos/syrakos-logo.png"
+cp -fv "$BRAND_SRC/syrakos-icon-28.png"   "$LFS/usr/share/backgrounds/syrakos/syrakos-icon-28.png"
+cp -fv "$BRAND_SRC/syrakos-icon-64.png"   "$LFS/usr/share/backgrounds/syrakos/syrakos-icon-64.png"
 cp -fv "$BRAND_SRC/syrakos-logo.png"      "$LFS/usr/share/pixmaps/syrakos-logo.png"
 tr -d '\r' < "$THEME_SRC/syrakfetch" > "$LFS/usr/bin/syrakfetch"
 chmod +x "$LFS/usr/bin/syrakfetch"
+
+for app in syrak-panel syrak-hub syrak-files; do
+  if [ -f "$APPS_SRC/$app.py" ]; then
+    tr -d '\r' < "$APPS_SRC/$app.py" > "$LFS/usr/bin/$app"
+    chmod +x "$LFS/usr/bin/$app"
+  fi
+done
+
+# Configurar Fluxbox sem toolbar antiga (substituida pelo SyrakOS Kali Panel no topo)
+if [ -d "$LFS/root/.fluxbox" ]; then
+  sed -i '/toolbar.visible/d' "$LFS/root/.fluxbox/init"
+  echo "session.screen0.toolbar.visible: false" >> "$LFS/root/.fluxbox/init"
+fi
+
+# Atualizar .xinitrc para subir xcompmgr + nova Mariposa v2 + SyrakOS Kali Panel + Terminal
+cat > "$LFS/root/.xinitrc" << 'EOF'
+#!/bin/sh
+xrdb -merge /root/.Xresources
+if command -v xcompmgr >/dev/null 2>&1; then
+  xcompmgr -c -f -D 4 &
+fi
+if [ -f /usr/share/backgrounds/syrakos/syrakos-wallpaper.png ]; then
+  feh --bg-fill /usr/share/backgrounds/syrakos/syrakos-wallpaper.png &
+else
+  xsetroot -solid "#06060D"
+fi
+if [ -x /usr/bin/syrak-panel ]; then
+  (sleep 1 && syrak-panel) &
+fi
+(sleep 2 && xterm -geometry 96x25+40+60 -title "SyrakOS // Terminal") &
+exec startfluxbox
+EOF
+chmod +x "$LFS/root/.xinitrc"
+
 cp -fv "$THEME_SRC/syrakos-palette.conf"  "$LFS/etc/syrakos/theme/syrakos-palette.conf"
 cp -fv "$THEME_SRC/gtk-cyber-purple.css"  "$LFS/etc/syrakos/theme/gtk-cyber-purple.css"
 tr -d '\r' < "$SCRIPTS_SRC/08-blfs-desktop-theme.sh" > "$LFS/etc/syrakos/apply-desktop-theme.sh"
