@@ -97,6 +97,7 @@ run_step gui-38-xkbcomp     b_auto  xkbcomp-1.4.7.tar.xz       xkbcomp-1.4.7
 run_step gui-39-xauth       b_auto  xauth-1.1.3.tar.xz         xauth-1.1.3
 run_step gui-40-xinit       b_auto  xinit-1.4.3.tar.xz         xinit-1.4.3
 run_step gui-41-xrdb        b_auto  xrdb-1.2.2.tar.xz          xrdb-1.2.2
+run_step gui-41b-xbitmaps   b_auto  xbitmaps-1.1.3.tar.xz      xbitmaps-1.1.3
 run_step gui-42-xsetroot    b_auto  xsetroot-1.1.3.tar.xz      xsetroot-1.1.3
 run_step gui-43-xkbcfg      b_meson xkeyboard-config-2.44.tar.xz xkeyboard-config-2.44
 run_step gui-44-fontutil    b_auto  font-util-1.4.1.tar.xz     font-util-1.4.1
