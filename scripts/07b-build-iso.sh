@@ -12,7 +12,7 @@ OUT_ISO=/mnt/c/Users/arthur.almeida/Documents/MeuLinuxLFS/SyrakOS-1.0-x86_64.iso
 # 1. Instalar ferramentas de ISO no host Debian WSL2
 export DEBIAN_FRONTEND=noninteractive
 apt-get update -qq
-apt-get install -y -qq squashfs-tools xorriso mtools grub-pc-bin grub-efi-amd64-bin grub-common busybox-static cpio
+apt-get install -y -qq squashfs-tools xorriso mtools grub-pc-bin grub-efi-amd64-bin grub2-common grub-common busybox-static cpio
 
 # 2. Garantir SquashFS + OverlayFS + ISO9660 + SR + Loop no Kernel 6.16.1
 if ! grep -q '^CONFIG_SQUASHFS=y' "$LFS/boot/config-6.16.1" || ! grep -q '^CONFIG_OVERLAY_FS=y' "$LFS/boot/config-6.16.1"; then

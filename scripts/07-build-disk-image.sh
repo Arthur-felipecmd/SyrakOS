@@ -9,11 +9,11 @@ BRAND_SRC=/mnt/c/Users/arthur.almeida/Documents/MeuLinuxLFS/branding
 
 mkdir -pv "$IMG_DIR" "$MNT_IMG"
 
-# Garantir grub-pc-bin no host Debian para instalar o MBR no disco virtual
-if ! command -v grub-install >/dev/null 2>&1 || [ ! -d /usr/lib/grub/i386-pc ]; then
+# Garantir grub-pc-bin + grub2-common no host Debian para instalar o MBR no disco virtual
+if [ ! -x /usr/sbin/grub-install ] || [ ! -d /usr/lib/grub/i386-pc ]; then
   export DEBIAN_FRONTEND=noninteractive
   apt-get update -qq
-  apt-get install -y -qq grub-pc-bin grub-common
+  apt-get install -y -qq grub-pc-bin grub2-common grub-common
 fi
 
 # Copiar branding e tema hacker aprovados para dentro do sistema SyrakOS
@@ -100,7 +100,7 @@ menuentry "SyrakOS 1.0 // Cyber Purple Edition (Linux 6.16.1)" {
 EOF
 
 echo ">>> Instalando GRUB (i386-pc MBR) em $LOOP_DISK..."
-grub-install --target=i386-pc \
+/usr/sbin/grub-install --target=i386-pc \
   --boot-directory="$MNT_IMG/boot" \
   --modules="part_msdos ext2 normal biosdisk all_video gfxterm png" \
   --force "$LOOP_DISK"
