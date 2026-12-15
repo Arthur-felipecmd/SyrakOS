@@ -1,35 +1,35 @@
-/* SyrakOS Cyber Purple GTK3 Override (Kali + Arch aesthetic) */
-@define-color theme_bg_color #0A0812;
-@define-color theme_fg_color #EDE7F6;
-@define-color theme_base_color #120E1F;
-@define-color theme_text_color #EDE7F6;
-@define-color theme_selected_bg_color #9D4EDD;
+/* SyrakOS Dark Indigo-Purple GTK3 Override (Kali Blue + Cyber Violet) */
+@define-color theme_bg_color #06060D;
+@define-color theme_fg_color #E2E8F0;
+@define-color theme_base_color #0D0E1B;
+@define-color theme_text_color #E2E8F0;
+@define-color theme_selected_bg_color #5E4AE3;
 @define-color theme_selected_fg_color #FFFFFF;
-@define-color borders #3C1E6E;
+@define-color borders #26235C;
 
 window, .background {
-  background-color: #0A0812;
-  color: #EDE7F6;
+  background-color: #06060D;
+  color: #E2E8F0;
 }
 
 headerbar, .titlebar {
-  background-color: #120E1F;
-  border-bottom: 1px solid #9D4EDD;
-  color: #EDE7F6;
+  background-color: #0D0E1B;
+  border-bottom: 1px solid #5E4AE3;
+  color: #E2E8F0;
 }
 
 .xfce4-panel {
-  background-color: rgba(10, 8, 18, 0.88);
-  border-bottom: 1px solid #9D4EDD;
-  color: #EDE7F6;
+  background-color: rgba(6, 6, 13, 0.92);
+  border-bottom: 1px solid #5E4AE3;
+  color: #E2E8F0;
 }
 
 button:hover, menuitem:hover {
-  background-color: #7B2CBF;
+  background-color: #2D7FF9;
   color: #FFFFFF;
 }
 
 selection {
-  background-color: #9D4EDD;
+  background-color: #5E4AE3;
   color: #FFFFFF;
 }

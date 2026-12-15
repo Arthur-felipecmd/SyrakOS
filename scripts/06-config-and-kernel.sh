@@ -113,11 +113,11 @@ export PATH=/usr/bin:/usr/sbin
 export LANG=pt_BR.UTF-8
 export TERM=${TERM:-linux}
 
-# Prompt estilo Kali/Arch em roxo cyber
+# Prompt estilo Kali/Arch em roxo azulado (Dark Indigo + Kali Blue)
 if [ "$(id -u)" -eq 0 ]; then
-  PS1='\[\e[1;35m\]┌──(\[\e[1;95m\]\u@\h\[\e[1;35m\])-[\[\e[1;37m\]\w\[\e[1;35m\]]\n└─\[\e[1;95m\]#\[\e[0m\] '
+  PS1='\[\e[38;5;63m\]┌──(\[\e[38;5;33m\]\u\[\e[38;5;63m\]@\[\e[38;5;99m\]\h\[\e[38;5;63m\])-[\[\e[1;37m\]\w\[\e[38;5;63m\]]\n└─\[\e[38;5;33m\]#\[\e[0m\] '
 else
-  PS1='\[\e[1;35m\]┌──(\[\e[0;95m\]\u@\h\[\e[1;35m\])-[\[\e[1;37m\]\w\[\e[1;35m\]]\n└─\[\e[1;95m\]$\[\e[0m\] '
+  PS1='\[\e[38;5;63m\]┌──(\[\e[38;5;45m\]\u\[\e[38;5;63m\]@\[\e[38;5;99m\]\h\[\e[38;5;63m\])-[\[\e[1;37m\]\w\[\e[38;5;63m\]]\n└─\[\e[38;5;45m\]$\[\e[0m\] '
 fi
 export PS1
 alias ll='ls -la --color=auto'
