@@ -37,8 +37,9 @@ echo ">>> Instalando Kernel Linux, Xorg (driver VMSVGA acelerado), XFCE4, Whiske
 apt-get install -y --no-install-recommends \
   linux-image-amd64 initramfs-tools firmware-linux-free \
   xorg xserver-xorg-video-vmware xserver-xorg-video-fbdev xserver-xorg-video-vesa xserver-xorg-input-all \
-  dbus-x11 x11-xserver-utils mesa-utils \
-  xfce4 xfce4-whiskermenu-plugin xfce4-terminal xfce4-taskmanager xfce4-screenshooter \
+  dbus-x11 x11-xserver-utils mesa-utils libgl1-mesa-dri feh \
+  xfce4 xfwm4 xfce4-panel xfce4-session xfdesktop4 xfce4-settings xfconf xfce4-appfinder \
+  xfce4-whiskermenu-plugin xfce4-terminal xfce4-taskmanager xfce4-screenshooter \
   thunar thunar-volman gvfs-backends \
   lightdm lightdm-gtk-greeter \
   network-manager-gnome pulseaudio pavucontrol \
