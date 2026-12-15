@@ -30,9 +30,30 @@ CANDIDATES=(
 )
 AVAIL=()
 for pkg in "${CANDIDATES[@]}"; do
-  apt-cache show "$pkg" >/dev/null 2>&1 && AVAIL+=("$pkg") || echo ">>> [INFO] Opcional ausente: $pkg"
+  if apt-cache policy "$pkg" 2>/dev/null | grep -qE "Candidate:\s+[0-9]"; then
+    AVAIL+=("$pkg")
+  else
+    echo ">>> [INFO] Opcional via binario direto: $pkg"
+  fi
 done
 apt-get install -y --no-install-recommends "${AVAIL[@]}"
+
+# Instalar Mitmproxy oficial (mitmproxy + mitmweb + mitmdump)
+if ! command -v mitmproxy >/dev/null 2>&1; then
+  echo ">>> Baixando Mitmproxy oficial linux-x86_64..."
+  curl -4 -fL "https://downloads.mitmproxy.org/11.1.3/mitmproxy-11.1.3-linux-x86_64.tar.gz" | tar -xz -C /usr/local/bin/ || true
+fi
+
+# Instalar Radare2 oficial amd64 .deb do GitHub Releases
+if ! command -v r2 >/dev/null 2>&1; then
+  echo ">>> Baixando Radare2 oficial amd64..."
+  R2_URL=$(curl -4 -fsSL "https://api.github.com/repos/radareorg/radare2/releases/latest" \
+    | jq -r ".assets[] | select(.name | test(\"radare2_[0-9.]+_amd64\\\\.deb$\")) | .browser_download_url" | head -n1)
+  if [ -n "$R2_URL" ] && [ "$R2_URL" != "null" ]; then
+    curl -4 -fL "$R2_URL" -o /tmp/r2.deb && dpkg -i /tmp/r2.deb || apt-get install -f -y
+    rm -f /tmp/r2.deb
+  fi
+fi
 
 # === 1. Wordlists Oficiais (/usr/share/wordlists/rockyou.txt + SecLists essenciais) ===
 mkdir -pv /usr/share/wordlists/seclists/{Discovery/Web-Content,Discovery/DNS,Usernames,Passwords}

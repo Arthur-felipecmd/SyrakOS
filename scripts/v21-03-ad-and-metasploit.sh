@@ -31,7 +31,11 @@ CANDIDATES=(
 )
 AVAIL=()
 for pkg in "${CANDIDATES[@]}"; do
-  apt-cache show "$pkg" >/dev/null 2>&1 && AVAIL+=("$pkg") || echo ">>> [INFO] Opcional ausente: $pkg"
+  if apt-cache policy "$pkg" 2>/dev/null | grep -qE "Candidate:\s+[0-9]"; then
+    AVAIL+=("$pkg")
+  else
+    echo ">>> [INFO] Opcional ausente: $pkg"
+  fi
 done
 apt-get install -y --no-install-recommends "${AVAIL[@]}"
 
