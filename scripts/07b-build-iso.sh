@@ -120,7 +120,8 @@ insmod png
 insmod iso9660
 
 if loadfont /boot/grub/unicode.pf2 ; then
-  set gfxmode=1024x768,auto
+  set gfxmode=1024x768x32,1024x768,auto
+  set gfxpayload=keep
   terminal_output gfxterm
   background_image /boot/grub/syrakos-wallpaper.png
 fi

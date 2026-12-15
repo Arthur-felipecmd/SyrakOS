@@ -185,9 +185,24 @@ if [ ! -f "$STAMP_DIR/ch10-kernel.done" ]; then
   ./scripts/config --enable CONFIG_VIRTIO_NET
   ./scripts/config --enable CONFIG_FB
   ./scripts/config --enable CONFIG_FB_VESA
+  ./scripts/config --enable CONFIG_FB_EFI
+  ./scripts/config --enable CONFIG_FB_SIMPLE
+  ./scripts/config --enable CONFIG_SYSFB
+  ./scripts/config --enable CONFIG_SYSFB_SIMPLEFB
   ./scripts/config --enable CONFIG_FRAMEBUFFER_CONSOLE
   ./scripts/config --enable CONFIG_DRM
+  ./scripts/config --enable CONFIG_DRM_FBDEV_EMULATION
   ./scripts/config --enable CONFIG_DRM_VBOXVIDEO
+  ./scripts/config --enable CONFIG_DRM_VMWGFX
+  ./scripts/config --enable CONFIG_DRM_BOCHS
+  ./scripts/config --enable CONFIG_INPUT_EVDEV
+  ./scripts/config --enable CONFIG_SQUASHFS
+  ./scripts/config --enable CONFIG_SQUASHFS_XZ
+  ./scripts/config --enable CONFIG_SQUASHFS_ZSTD
+  ./scripts/config --enable CONFIG_OVERLAY_FS
+  ./scripts/config --enable CONFIG_ISO9660_FS
+  ./scripts/config --enable CONFIG_BLK_DEV_SR
+  ./scripts/config --enable CONFIG_BLK_DEV_LOOP
   ./scripts/config --disable CONFIG_WERROR
 
   make olddefconfig

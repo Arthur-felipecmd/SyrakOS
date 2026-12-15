@@ -336,15 +336,14 @@ exec startfluxbox
 EOF
 chmod +x /root/.xinitrc
 
-# Auto-startx no tty1 ao fazer login como root (pode sair para terminal pelo menu)
-if ! grep -q "startx" /etc/profile; then
-  cat >> /etc/profile << 'EOF'
+# Auto-startx no tty1 ao fazer login como root (sem exec, para nunca entrar em loop se X falhar)
+sed -i '/# Inicia interface grafica SyrakOS/,+4d' /etc/profile
+cat >> /etc/profile << 'EOF'
 
 # Inicia interface grafica SyrakOS automaticamente no tty1
 if [ -z "${DISPLAY:-}" ] && [ "$(tty 2>/dev/null)" = "/dev/tty1" ] && command -v startx >/dev/null 2>&1; then
-  exec startx
+  startx >/var/log/syrakos-xorg.log 2>&1 || echo "Aviso: Xorg falhou — veja /var/log/syrakos-xorg.log"
 fi
 EOF
-fi
 
 echo "=== INTERFACE GRAFICA SYRAKOS (XORG + FLUXBOX + FEH + XTERM) CONCLUIDA ==="
