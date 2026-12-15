@@ -115,6 +115,7 @@ b_xorg_server() {
     -D dri2=false \
     -D dri3=false \
     -D udev=true \
+    -D secure-rpc=false \
     -D systemd_logind=false \
     -D suid_wrapper=true \
     -D xkb_output_dir=/var/lib/xkb \
