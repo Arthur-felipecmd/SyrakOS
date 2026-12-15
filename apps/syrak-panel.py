@@ -71,7 +71,7 @@ DOCK_APPS = [
     ("Hydra/John",   "KEY",  "#B45309", "#FEF3C7", "john --help | head -n 15; echo ''; hydra -h | head -n 12"),
     ("Tcpdump",      "NET",  "#1D4ED8", "#BAE6FD", "tcpdump --version; echo 'Exemplo: tcpdump -i any -n'"),
     ("Monitor",      "CPU",  "#3730A3", "#C7D2FE", "htop"),
-    ("Aplicativos",  "⋮⋮⋮",  "#6D28D9", "#FFFFFF", "__MENU__"),
+    ("Aplicativos",  "APPS", "#6D28D9", "#FFFFFF", "__MENU__"),
 ]
 
 MONTHS_PT = ["", "jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"]
@@ -133,9 +133,9 @@ class SyrakDesktopShell:
         right.pack(side="right", fill="y", padx=8)
 
         tk.Button(
-            right, text="⏻", command=self.toggle_power,
+            right, text="PWR", command=self.toggle_power,
             bg=TOP_BG, fg="#FFFFFF", activebackground=CRIMSON, activeforeground="#FFFFFF",
-            relief="flat", bd=0, padx=6, font=("DejaVu Sans Mono", 10, "bold"), cursor="hand2"
+            relief="flat", bd=0, padx=6, font=("DejaVu Sans Mono", 8, "bold"), cursor="hand2"
         ).pack(side="right", fill="y")
 
         self.stat_lbl = tk.Label(
@@ -150,22 +150,15 @@ class SyrakDesktopShell:
         ).pack(side="right", fill="y")
 
     def _build_bottom_dock(self):
-        dock_w = len(DOCK_APPS) * 52 + 24
-        dock_h = 54
-        x = (self.sw - dock_w) // 2
-        y = self.sh - dock_h - 8
-
         self.dock = tk.Toplevel(self.root)
         self.dock.title("SyrakOS Dock")
         self.dock.overrideredirect(True)
         self.dock.configure(bg=DOCK_BORDER)
         self.dock.attributes("-topmost", True)
-        self.dock.geometry(f"{dock_w}x{dock_h}+{x}+{y}")
 
         inner = tk.Frame(self.dock, bg=DOCK_BG)
         inner.pack(fill="both", expand=True, padx=1, pady=1)
 
-        # Moth icon at far left if available
         row = tk.Frame(inner, bg=DOCK_BG)
         row.pack(expand=True, padx=8, pady=5)
 
@@ -190,6 +183,13 @@ class SyrakDesktopShell:
             btn.pack(side="left", padx=4)
             btn.bind("<Enter>", lambda e, n=name, b=btn: self.show_tooltip(b, n))
             btn.bind("<Leave>", lambda e: self.hide_tooltip())
+
+        self.dock.update_idletasks()
+        dock_w = self.dock.winfo_reqwidth()
+        dock_h = self.dock.winfo_reqheight()
+        x = (self.sw - dock_w) // 2
+        y = self.sh - dock_h - 8
+        self.dock.geometry(f"{dock_w}x{dock_h}+{x}+{y}")
 
     def show_tooltip(self, widget, text):
         self.hide_tooltip()
