@@ -23,7 +23,7 @@ IP=$(ip -4 -o addr show scope global 2>/dev/null | awk '{print $4}' | head -n1)
 [ -z "$IP" ] && IP="offline"
 
 TOOLS=""
-for t in nmap masscan wireshark tcpdump gobuster ffuf sqlmap nikto hydra john hashcat aircrack-ng firefox brave-browser; do
+for t in msfconsole nuclei subfinder nmap masscan wireshark gobuster ffuf sqlmap nikto hydra john hashcat evil-winrm responder chisel firefox brave-browser; do
   command -v "$t" >/dev/null 2>&1 && TOOLS="$TOOLS ${t%-browser}"
 done
 [ -z "$TOOLS" ] && TOOLS=" base-lfs"

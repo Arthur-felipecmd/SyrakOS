@@ -80,8 +80,8 @@ fi
 set menu_color_normal=light-magenta/black
 set menu_color_highlight=white/magenta
 
-menuentry "SyrakOS 2.0 // Cyber Purple Edition (Linux $KVER)" {
-    linux /boot/vmlinuz-$KVER root=UUID=$UUID rw quiet net.ifnames=0 biosdevname=0
+menuentry "SyrakOS 2.1 // Cyber Purple Edition (Linux $KVER)" {
+    linux /boot/vmlinuz-$KVER root=UUID=$UUID rw quiet splash net.ifnames=0 biosdevname=0
     initrd /boot/initrd.img-$KVER
 }
 EOF
@@ -145,8 +145,8 @@ fi
 set menu_color_normal=light-magenta/black
 set menu_color_highlight=white/magenta
 
-menuentry "SyrakOS 2.0 Live // Cyber Purple Edition" {
-    linux /live/vmlinuz boot=live components quiet
+menuentry "SyrakOS 2.1 Live // Cyber Purple Edition" {
+    linux /live/vmlinuz boot=live components quiet splash
     initrd /live/initrd.img
 }
 EOF
