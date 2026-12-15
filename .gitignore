@@ -1,0 +1,15 @@
+# Imagens de disco e binarios pesados
+*.img
+*.vdi
+*.vmdk
+*.iso
+*.tar.*
+*.tgz
+*.gz
+*.xz
+*.bz2
+
+# Segredos / credenciais locais (NUNCA subir para repo publico)
+.env
+.env.local
+*.secret
