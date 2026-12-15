@@ -43,7 +43,7 @@ apt-get install -y --no-install-recommends \
   thunar thunar-volman gvfs-backends \
   lightdm lightdm-gtk-greeter \
   network-manager-gnome pulseaudio pavucontrol \
-  papirus-icon-theme arc-theme adwaita-icon-theme \
+  papirus-icon-theme arc-theme adwaita-icon-theme librsvg2-common \
   fonts-jetbrains-mono fonts-dejavu fonts-noto-color-emoji \
   firefox-esr firefox-esr-l10n-pt-br \
   fastfetch htop btop tmux ranger vim nano git wget curl unzip zip p7zip-full

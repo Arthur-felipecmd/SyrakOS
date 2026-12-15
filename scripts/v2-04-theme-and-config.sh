@@ -364,6 +364,11 @@ install_xfce_profile "$ROOTFS/etc/skel"
 install_xfce_profile "$ROOTFS/root"
 
 # 5. Criar usuario arthur (com sudo NOPASSWD + senha definida), configurar root e LightDM auto-login rapido!
+mountpoint -q "$ROOTFS/dev"  || mount --bind /dev "$ROOTFS/dev"
+mountpoint -q "$ROOTFS/proc" || mount -t proc proc "$ROOTFS/proc"
+mountpoint -q "$ROOTFS/sys"  || mount -t sysfs sysfs "$ROOTFS/sys"
+cp -L /etc/resolv.conf "$ROOTFS/etc/resolv.conf"
+
 chroot "$ROOTFS" /usr/bin/env -i \
   HOME=/root TERM=xterm PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
   PASS="$PASS" \
@@ -380,7 +385,15 @@ echo "arthur ALL=(ALL) NOPASSWD: ALL" > /etc/sudoers.d/arthur
 chmod 0440 /etc/sudoers.d/arthur
 
 cp -a /etc/skel/. /home/arthur/
+cp -fv /usr/share/pixmaps/syrakos-icon-64.png /home/arthur/.face
 chown -R arthur:arthur /home/arthur
+
+export DEBIAN_FRONTEND=noninteractive
+apt-get install -y librsvg2-common
+/usr/lib/x86_64-linux-gnu/gdk-pixbuf-2.0/gdk-pixbuf-query-loaders --update-cache || true
+gtk-update-icon-cache -f /usr/share/icons/Papirus || true
+gtk-update-icon-cache -f /usr/share/icons/Papirus-Dark || true
+apt-get clean
 
 # LightDM com tema dark + wallpaper SyrakOS + auto-login instantaneo no desktop XFCE!
 mkdir -pv /etc/lightdm/lightdm.conf.d
