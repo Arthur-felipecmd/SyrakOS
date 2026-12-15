@@ -31,7 +31,7 @@ CANDIDATES=(
 )
 AVAIL=()
 for pkg in "${CANDIDATES[@]}"; do
-  if apt-cache policy "$pkg" 2>/dev/null | grep -qE "Candidate:\s+[0-9]"; then
+  if LC_ALL=C apt-cache policy "$pkg" 2>/dev/null | grep "Candidate:" | grep -qv "(none)"; then
     AVAIL+=("$pkg")
   else
     echo ">>> [INFO] Opcional ausente: $pkg"
