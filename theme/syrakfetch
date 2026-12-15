@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# syrakfetch - System info utility for SyrakOS (Dark Indigo-Purple Kali+Arch Edition)
+# syrakfetch - System info utility for SyrakOS (Clean Arch/Kali Purple Wave Edition)
 
-I="\033[38;5;63m"    # Roxo-azulado / Indigo cyber
-V="\033[38;5;99m"    # Violeta neon
-B="\033[38;5;33m"    # Azul Kali
-C="\033[38;5;45m"    # Ciano tatico
+I="\033[38;5;99m"    # Roxo cyber
+V="\033[38;5;135m"   # Violeta neon
+B="\033[38;5;39m"    # Azul Kali/Arch
+C="\033[38;5;45m"    # Ciano
 W="\033[1;37m"
 G="\033[0;90m"
 R="\033[0m"
@@ -29,16 +29,16 @@ done
 [ -z "$TOOLS" ] && TOOLS=" base-lfs"
 
 echo ""
-printf "  ${I}       \\     /                   ${B}%s${G}@${I}%s${R}\n" "$(whoami)" "$HOST"
-printf "  ${I}   ____\\\\   //____               ${G}────────────────────────────────────${R}\n"
-printf "  ${V}  /  __ \\\\_${C}o${V}_// __  \\              ${I}OS      ${G}: ${W}%s${R}\n" "$OS"
-printf "  ${V} /  /  \\ ( ${C}X${V} ) /  \\  \\             ${I}Kernel  ${G}: ${W}%s${R}\n" "$KERNEL"
-printf "  ${B} \\  \\__/ /\\_/\\ \\__/  /             ${I}Uptime  ${G}: ${W}%s${R}\n" "$UPTIME"
-printf "  ${B}  \\_____/  |  \\_____/              ${I}Shell   ${G}: ${W}%s${R}\n" "$SHELL_NAME"
-printf "  ${I}    /   \\ (|) /   \\                ${I}CPU     ${G}: ${W}%s (%s)${R}\n" "${CPU:-x86_64}" "$CORES"
-printf "  ${V}    \\___/  V  \\___/                ${I}Memory  ${G}: ${W}%s${R}\n" "${MEM:-n/a}"
-printf "  ${C}        [ SYRAKOS ]                ${I}Disk /  ${G}: ${W}%s${R}\n" "${DISK:-n/a}"
-printf "  ${G}      [ CICADA :: 3301 ]           ${I}IP      ${G}: ${C}%s${R}\n" "$IP"
-printf "                                     ${I}SecKit  ${G}:${B}%s${R}\n" "$TOOLS"
-printf "                                     ${I}Theme   ${G}: ${V}Dark Indigo-Purple (Kali+Arch)${R}\n"
-echo ""
+printf "  ${I}       \\     /               ${B}%s${G}@${V}%s${R}\n" "$(whoami)" "$HOST"
+printf "  ${I}   ____\\\\   //____           ${G}──────────────────────────────────${R}\n"
+printf "  ${V}  /  __ \\\\_${C}o${V}_// __  \\          ${I}OS      ${G}: ${W}%s${R}\n" "$OS"
+printf "  ${V} /  /  \\ ( ${C}X${V} ) /  \\  \\         ${I}Kernel  ${G}: ${W}%s${R}\n" "$KERNEL"
+printf "  ${B} \\  \\__/ /\\_/\\ \\__/  /         ${I}Uptime  ${G}: ${W}%s${R}\n" "$UPTIME"
+printf "  ${B}  \\_____/  |  \\_____/          ${I}Shell   ${G}: ${W}%s${R}\n" "$SHELL_NAME"
+printf "  ${I}    /   \\ (|) /   \\            ${I}CPU     ${G}: ${W}%s (%s)${R}\n" "${CPU:-x86_64}" "$CORES"
+printf "  ${V}    \\___/  V  \\___/            ${I}Memory  ${G}: ${W}%s${R}\n" "${MEM:-n/a}"
+printf "  ${C}        [ SYRAKOS ]            ${I}Disk /  ${G}: ${W}%s${R}\n" "${DISK:-n/a}"
+printf "  ${G}      [ CICADA :: 3301 ]       ${I}IP      ${G}: ${C}%s${R}\n" "$IP"
+printf "                                 ${I}SecKit  ${G}:${B}%s${R}\n" "$TOOLS"
+printf "\n                                 "
+printf "\033[40m   \033[41m   \033[42m   \033[43m   \033[44m   \033[45m   \033[46m   \033[47m   \033[0m\n\n"

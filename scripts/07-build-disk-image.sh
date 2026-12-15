@@ -36,13 +36,87 @@ for app in syrak-panel syrak-hub syrak-files; do
   fi
 done
 
-# Configurar Fluxbox sem toolbar antiga (substituida pelo SyrakOS Kali Panel no topo)
+# Configurar Fluxbox minimalista charcoal (estilo GNOME/Arch da referencia) + sem toolbar antiga
 if [ -d "$LFS/root/.fluxbox" ]; then
   sed -i '/toolbar.visible/d' "$LFS/root/.fluxbox/init"
   echo "session.screen0.toolbar.visible: false" >> "$LFS/root/.fluxbox/init"
+  cat > "$LFS/usr/share/fluxbox/styles/SyrakOS-Cyber" << 'EOFSTYLE'
+! SyrakOS 1.0 - Minimal Charcoal + Purple Accent (Arch/GNOME reference)
+window.title.height: 26
+window.title.focus: flat
+window.title.focus.color: #2A2A34
+window.title.unfocus: flat
+window.title.unfocus.color: #1E1E26
+window.label.focus: flat
+window.label.focus.color: #2A2A34
+window.label.focus.textColor: #E2E8F0
+window.label.focus.font: DejaVu Sans Mono-9:bold
+window.label.unfocus: flat
+window.label.unfocus.color: #1E1E26
+window.label.unfocus.textColor: #64748B
+window.button.focus: flat
+window.button.focus.color: #2A2A34
+window.button.focus.picColor: #CBD5E1
+window.button.unfocus: flat
+window.button.unfocus.color: #1E1E26
+window.button.unfocus.picColor: #475569
+window.frame.focusColor: #3B3B4B
+window.frame.unfocusColor: #1E1E26
+window.borderWidth: 1
+window.borderColor: #3B3B4B
+window.handleWidth: 2
+window.handle.focus: flat
+window.handle.focus.color: #3B3B4B
+window.handle.unfocus: flat
+window.handle.unfocus.color: #1E1E26
+window.grip.focus: flat
+window.grip.focus.color: #7C3AED
+window.grip.unfocus: flat
+window.grip.unfocus.color: #1E1E26
+menu.title: flat
+menu.title.color: #22222C
+menu.title.textColor: #A78BFA
+menu.frame: flat
+menu.frame.color: #18181F
+menu.frame.textColor: #F1F5F9
+menu.hilite: flat
+menu.hilite.color: #5B21B6
+menu.hilite.textColor: #FFFFFF
+menu.borderWidth: 1
+menu.borderColor: #7C3AED
+EOFSTYLE
 fi
 
-# Atualizar .xinitrc para subir xcompmgr + nova Mariposa v2 + SyrakOS Kali Panel + Terminal
+# XTerm charcoal limpo igual a referencia
+cat > "$LFS/root/.Xresources" << 'EOFXRES'
+XTerm*faceName: DejaVu Sans Mono
+XTerm*faceSize: 10
+XTerm*background: #1C1C22
+XTerm*foreground: #E2E8F0
+XTerm*cursorColor: #A78BFA
+XTerm*scrollBar: false
+XTerm*saveLines: 4096
+XTerm*loginShell: true
+XTerm*internalBorder: 10
+XTerm*color0:  #1C1C22
+XTerm*color1:  #F43F5E
+XTerm*color2:  #22C55E
+XTerm*color3:  #FACC15
+XTerm*color4:  #38BDF8
+XTerm*color5:  #A855F7
+XTerm*color6:  #22D3EE
+XTerm*color7:  #E2E8F0
+XTerm*color8:  #475569
+XTerm*color9:  #FB7185
+XTerm*color10: #4ADE80
+XTerm*color11: #FDE047
+XTerm*color12: #60A5FA
+XTerm*color13: #C084FC
+XTerm*color14: #67E8F9
+XTerm*color15: #FFFFFF
+EOFXRES
+
+# Atualizar .xinitrc para subir xcompmgr + wallpaper onda roxa + Top Bar roxa + Dock flutuante + Terminal
 cat > "$LFS/root/.xinitrc" << 'EOF'
 #!/bin/sh
 xrdb -merge /root/.Xresources
@@ -52,12 +126,12 @@ fi
 if [ -f /usr/share/backgrounds/syrakos/syrakos-wallpaper.png ]; then
   feh --bg-fill /usr/share/backgrounds/syrakos/syrakos-wallpaper.png &
 else
-  xsetroot -solid "#06060D"
+  xsetroot -solid "#000000"
 fi
 if [ -x /usr/bin/syrak-panel ]; then
   (sleep 1 && syrak-panel) &
 fi
-(sleep 2 && xterm -geometry 96x25+40+60 -title "SyrakOS // Terminal") &
+(sleep 2 && xterm -geometry 86x24+75+110 -title "root@syrakos: ~") &
 exec startfluxbox
 EOF
 chmod +x "$LFS/root/.xinitrc"
