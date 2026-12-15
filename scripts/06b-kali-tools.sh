@@ -38,8 +38,10 @@ b_tcpdump() {
 
 b_nmap() {
   cd "$BUILD_DIR" && tar -xf "$SRC_DIR/nmap-7.95.tar.bz2" && cd nmap-7.95
+  # Evitar re-execucao de aclocal-1.16 no libpcre embutido
+  find libpcre -name "aclocal.m4" -o -name "configure" -o -name "Makefile.in" | xargs touch || true
   ./configure --prefix=/usr --with-libpcap=/usr --without-zenmap --without-ndiff --with-openssl=/usr
-  make && make install
+  make -j1 && make -j1 install
 }
 
 b_curl() {
