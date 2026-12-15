@@ -135,6 +135,7 @@ run_step gui-47-evdev       b_auto  xf86-input-evdev-2.11.0.tar.xz xf86-input-ev
 # === 4. Desktop: Fluxbox + Feh + XTerm ===
 b_fluxbox() {
   cd "$BUILD" && tar -xf "$SRC/fluxbox-1.3.7.tar.xz" && cd fluxbox-1.3.7
+  sed -i 's/text_prop.value > 0/text_prop.value != 0/' util/fluxbox-remote.cc
   CXXFLAGS="-O2 -std=gnu++14" ./configure --prefix=/usr --enable-imlib2 --enable-xft --enable-xinerama
   make && make install
 }
