@@ -1,0 +1,35 @@
+/* SyrakOS Cyber Purple GTK3 Override (Kali + Arch aesthetic) */
+@define-color theme_bg_color #0A0812;
+@define-color theme_fg_color #EDE7F6;
+@define-color theme_base_color #120E1F;
+@define-color theme_text_color #EDE7F6;
+@define-color theme_selected_bg_color #9D4EDD;
+@define-color theme_selected_fg_color #FFFFFF;
+@define-color borders #3C1E6E;
+
+window, .background {
+  background-color: #0A0812;
+  color: #EDE7F6;
+}
+
+headerbar, .titlebar {
+  background-color: #120E1F;
+  border-bottom: 1px solid #9D4EDD;
+  color: #EDE7F6;
+}
+
+.xfce4-panel {
+  background-color: rgba(10, 8, 18, 0.88);
+  border-bottom: 1px solid #9D4EDD;
+  color: #EDE7F6;
+}
+
+button:hover, menuitem:hover {
+  background-color: #7B2CBF;
+  color: #FFFFFF;
+}
+
+selection {
+  background-color: #9D4EDD;
+  color: #FFFFFF;
+}

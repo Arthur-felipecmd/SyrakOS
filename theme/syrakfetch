@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+# syrakfetch - System info utility for SyrakOS (Kali + Arch Cyber Purple Edition)
+
+P="\033[1;35m"
+LP="\033[1;95m"
+C="\033[1;36m"
+W="\033[1;37m"
+G="\033[0;90m"
+R="\033[0m"
+
+OS=$(grep -E '^PRETTY_NAME=' /etc/os-release 2>/dev/null | cut -d'"' -f2)
+[ -z "$OS" ] && OS="SyrakOS 1.0 (LFS 12.4)"
+HOST=$(hostname 2>/dev/null || echo "syrakos")
+KERNEL=$(uname -r)
+UPTIME=$(uptime -p 2>/dev/null | sed 's/^up //' || awk '{printf "%dm", $1/60}' /proc/uptime)
+SHELL_NAME=$(basename "${SHELL:-/bin/bash}")
+CPU=$(grep -m1 'model name' /proc/cpuinfo 2>/dev/null | cut -d':' -f2 | sed 's/^ //; s/(R)//g; s/(TM)//g')
+CORES=$(nproc 2>/dev/null || echo "?")
+MEM=$(free -h 2>/dev/null | awk '/^Mem:/ {print $3 " / " $2}')
+DISK=$(df -h / 2>/dev/null | awk 'NR==2 {print $3 " / " $2 " (" $5 ")"}')
+IP=$(ip -4 -o addr show scope global 2>/dev/null | awk '{print $4}' | head -n1)
+[ -z "$IP" ] && IP="offline"
+
+echo ""
+printf "  ${P}        /\\             /\\        ${LP}%s${G}@${LP}%s${R}\n" "$(whoami)" "$HOST"
+printf "  ${P}       /  \\   _____   /  \\       ${G}──────────────────────────────${R}\n"
+printf "  ${P}      / /\\ \\ /     \\ / /\\ \\      ${P}OS      ${G}: ${W}%s${R}\n" "$OS"
+printf "  ${P}     / /  \\ V  ${C}o o${P}  V /  \\ \\     ${P}Kernel  ${G}: ${W}%s${R}\n" "$KERNEL"
+printf "  ${P}    /_/  __\\ \\  V  / /__  \\_\\    ${P}Uptime  ${G}: ${W}%s${R}\n" "$UPTIME"
+printf "  ${LP}        /   \\_\\___/_/   \\        ${P}Shell   ${G}: ${W}%s${R}\n" "$SHELL_NAME"
+printf "  ${LP}       /  /\\   | |   /\\  \\       ${P}CPU     ${G}: ${W}%s (%s)${R}\n" "${CPU:-x86_64}" "$CORES"
+printf "  ${LP}      /__/  \\  | |  /  \\__\\      ${P}Memory  ${G}: ${W}%s${R}\n" "${MEM:-n/a}"
+printf "  ${C}             \\_|_|_/             ${P}Disk /  ${G}: ${W}%s${R}\n" "${DISK:-n/a}"
+printf "  ${G}        [ CICADA :: 3301 ]       ${P}IP      ${G}: ${C}%s${R}\n" "$IP"
+printf "                                   ${P}Theme   ${G}: ${LP}Cyber Purple (Kali+Arch)${R}\n"
+echo ""
