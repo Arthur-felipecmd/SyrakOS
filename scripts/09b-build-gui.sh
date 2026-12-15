@@ -101,6 +101,7 @@ run_step gui-41b-xbitmaps   b_auto  xbitmaps-1.1.3.tar.xz      xbitmaps-1.1.3
 run_step gui-42-xsetroot    b_auto  xsetroot-1.1.3.tar.xz      xsetroot-1.1.3
 run_step gui-43-xkbcfg      b_meson xkeyboard-config-2.44.tar.xz xkeyboard-config-2.44
 run_step gui-44-fontutil    b_auto  font-util-1.4.1.tar.xz     font-util-1.4.1
+run_step gui-44b-libdrm     b_meson libdrm-2.4.124.tar.xz      libdrm-2.4.124 -D udev=true -D valgrind=disabled -D man-pages=disabled -D tests=false
 
 b_xorg_server() {
   cd "$BUILD" && tar -xf "$SRC/xorg-server-21.1.16.tar.xz" && cd xorg-server-21.1.16
@@ -109,6 +110,7 @@ b_xorg_server() {
     --prefix=/usr \
     --localstatedir=/var \
     --buildtype=release \
+    -D xorg=true \
     -D glx=false \
     -D glamor=false \
     -D dri1=false \
